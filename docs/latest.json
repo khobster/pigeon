@@ -1,34 +1,34 @@
 {
- "date": "2026-12-07",
- "issue": "https://heist.arugulamotors.com/issues/2026-12-07.html",
+ "date": "2026-12-08",
+ "issue": "https://heist.arugulamotors.com/issues/2026-12-08.html",
  "pieces": [
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-07-haul.jpg",
-   "title": "Vertumnus and Pomona",
-   "artist": "Cesar van Everdingen",
-   "year": "about 1650",
-   "museum": "the Getty"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-07-extra0.jpg",
-   "title": "House and Bird on a Tree",
-   "artist": "Unknown",
-   "year": "19th century",
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-08-haul.jpg",
+   "title": "Fruit Bowl (Coupe de fruits)",
+   "artist": "Louis Marcoussis",
+   "year": "1921",
    "museum": "the Barnes Foundation"
   },
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-07-extra1.jpg",
-   "title": "Choisya ternata Kunth. 'Sundance Lich'",
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-08-extra0.jpg",
+   "title": "Hungarian Ornamental Motifs. Design: Lajos Protivinszky. Professor: István Gróh",
    "artist": "Unknown",
-   "year": "",
-   "museum": "Department of Life Sciences, University of Trieste, via Europeana"
+   "year": "1904",
+   "museum": "Schola Graphidis Art Collection, Budapest, via Europeana"
   },
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-07-extra2.jpg",
-   "title": "Interieur grote zaal, restaurator aan het werk aan het cassettenplafond, tijdens restauratie en verbouwing",
-   "artist": "Booms",
-   "year": "",
-   "museum": "Cultural Heritage Agency of the Netherlands, Netherlands, via Europeana"
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-08-extra1.jpg",
+   "title": "Vase",
+   "artist": "Clément Massier",
+   "year": "1898 to 1900",
+   "museum": "MKG Hamburg"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-08-extra2.jpg",
+   "title": "Guide for Constructing the Letter P",
+   "artist": "Joris Hoefnagel",
+   "year": "about 1591–1596",
+   "museum": "the Getty"
   }
  ]
 }
