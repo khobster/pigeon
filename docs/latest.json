@@ -1,33 +1,33 @@
 {
- "date": "2026-12-08",
- "issue": "https://heist.arugulamotors.com/issues/2026-12-08.html",
+ "date": "2026-12-09",
+ "issue": "https://heist.arugulamotors.com/issues/2026-12-09.html",
  "pieces": [
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-08-haul.jpg",
-   "title": "Fruit Bowl (Coupe de fruits)",
-   "artist": "Louis Marcoussis",
-   "year": "1921",
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-09-haul.jpg",
+   "title": "Fragment",
+   "artist": "Unknown",
+   "year": "6th century",
+   "museum": "Cooper Hewitt, Smithsonian Design Museum"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-09-extra0.jpg",
+   "title": "Woman Walking in an Exotic Forest (Femme se promenant dans une forêt exotique)",
+   "artist": "Henri Rousseau",
+   "year": "c. 1910",
    "museum": "the Barnes Foundation"
   },
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-08-extra0.jpg",
-   "title": "Hungarian Ornamental Motifs. Design: Lajos Protivinszky. Professor: István Gróh",
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-09-extra1.jpg",
+   "title": "Artefact from the \"Game of Gestures\" series",
+   "artist": "Goriunova, Nonna (1944)",
+   "year": "1977",
+   "museum": "Metropolitan Organisation of Museums of Visual Arts of Thessaloniki – MOMus, Greece, via Europeana"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-09-extra2.jpg",
+   "title": "Tupac Inca Yupanqui and Pachacuti Inca Yupanqui",
    "artist": "Unknown",
-   "year": "1904",
-   "museum": "Schola Graphidis Art Collection, Budapest, via Europeana"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-08-extra1.jpg",
-   "title": "Vase",
-   "artist": "Clément Massier",
-   "year": "1898 to 1900",
-   "museum": "MKG Hamburg"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-08-extra2.jpg",
-   "title": "Guide for Constructing the Letter P",
-   "artist": "Joris Hoefnagel",
-   "year": "about 1591–1596",
+   "year": "completed in 1616",
    "museum": "the Getty"
   }
  ]
