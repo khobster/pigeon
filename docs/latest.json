@@ -1,34 +1,34 @@
 {
- "date": "2026-12-12",
- "issue": "https://heist.arugulamotors.com/issues/2026-12-12.html",
+ "date": "2026-12-13",
+ "issue": "https://heist.arugulamotors.com/issues/2026-12-13.html",
  "pieces": [
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-12-haul.jpg",
-   "title": "Count Muffat Discovers Nana with the Marquis de Chouard",
-   "artist": "Charles Demuth",
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-13-haul.jpg",
+   "title": "Tab 61, from Seba's Thesaurus",
+   "artist": "Albertus Seba",
+   "year": "1735",
+   "museum": "the Biodiversity Heritage Library"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-13-extra0.jpg",
+   "title": "The Raft",
+   "artist": "William Glackens",
    "year": "1915",
    "museum": "the Barnes Foundation"
   },
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-12-extra0.jpg",
-   "title": "Hungarian Ornamental Motifs, 18th century",
-   "artist": "Unknown",
-   "year": "1904",
-   "museum": "Schola Graphidis Art Collection, Budapest, via Europeana"
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-13-extra1.jpg",
+   "title": "Artefact from the \"The disappearance of the shadow\" series",
+   "artist": "Goriunova, Nonna (1944)",
+   "year": "1984",
+   "museum": "Metropolitan Organisation of Museums of Visual Arts of Thessaloniki – MOMus, Greece, via Europeana"
   },
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-12-extra1.jpg",
-   "title": "The Sun Rising over the Sea",
-   "artist": "Juho Mäkelä",
-   "year": "1910",
-   "museum": "the Finnish National Gallery"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-12-extra2.jpg",
-   "title": "Tulips in a Green Vase",
-   "artist": "Alfred Maurer",
-   "year": "c. 1910–1912",
-   "museum": "the Barnes Foundation"
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-13-extra2.jpg",
+   "title": "Amphorenvase mit drei Henkeln",
+   "artist": "Clément Massier",
+   "year": "1895 to 1896",
+   "museum": "MKG Hamburg"
   }
  ]
 }
