@@ -1,34 +1,34 @@
 {
- "date": "2026-12-13",
- "issue": "https://heist.arugulamotors.com/issues/2026-12-13.html",
+ "date": "2026-12-14",
+ "issue": "https://heist.arugulamotors.com/issues/2026-12-14.html",
  "pieces": [
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-13-haul.jpg",
-   "title": "Tab 61, from Seba's Thesaurus",
-   "artist": "Albertus Seba",
-   "year": "1735",
-   "museum": "the Biodiversity Heritage Library"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-13-extra0.jpg",
-   "title": "The Raft",
-   "artist": "William Glackens",
-   "year": "1915",
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-14-haul.jpg",
+   "title": "Models (Poseuses)",
+   "artist": "Georges Seurat",
+   "year": "1886–1888",
    "museum": "the Barnes Foundation"
   },
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-13-extra1.jpg",
-   "title": "Artefact from the \"The disappearance of the shadow\" series",
-   "artist": "Goriunova, Nonna (1944)",
-   "year": "1984",
-   "museum": "Metropolitan Organisation of Museums of Visual Arts of Thessaloniki – MOMus, Greece, via Europeana"
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-14-extra0.jpg",
+   "title": "Odawara: Der Sakawa-Fluss, Blatt 10 aus der Serie: Die 53 Stationen des Tōkaidō, Hoeidō Edition",
+   "artist": "Utagawa Hiroshige",
+   "year": "1833 to 1834",
+   "museum": "MKG Hamburg"
   },
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-13-extra2.jpg",
-   "title": "Amphorenvase mit drei Henkeln",
-   "artist": "Clément Massier",
-   "year": "1895 to 1896",
-   "museum": "MKG Hamburg"
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-14-extra1.jpg",
+   "title": "Giraffe",
+   "artist": "Matsuoka Kansui",
+   "year": "second half 19th century",
+   "museum": "the Minneapolis Institute of Art"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-14-extra2.jpg",
+   "title": "Pl. 664, from Lepidoptera Indica",
+   "artist": "Frederic Moore",
+   "year": "1910",
+   "museum": "the Biodiversity Heritage Library"
   }
  ]
 }
