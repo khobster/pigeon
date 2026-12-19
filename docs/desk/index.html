@@ -7,36 +7,36 @@
 <title>the heist: the desk</title>
 <link rel="icon" href="/favicon.ico">
 <style>
-  body { margin:0; background:#fff; color:#1a1a1a; font-family:Helvetica, Arial, sans-serif; }
-  .wrap { max-width:600px; margin:0 auto; padding:36px 16px 60px; }
-  .masthead { font-family:Georgia, 'Times New Roman', serif; font-size:28px; font-style:italic; margin:0 0 18px; }
-  .masthead a { color:inherit; text-decoration:none; }
-  .chip { display:inline-block; background:#ffe95e; padding:5px 12px; font-size:14px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#111; }
-  .for { font-family:Georgia, 'Times New Roman', serif; font-style:italic; color:#8a8a8a; font-size:15px; margin:10px 0 22px; }
+  body { margin:0; background:#fff; color:#111; font-family:Helvetica, Arial, sans-serif; }
+  .wrap { max-width:560px; margin:0 auto; padding:32px 16px 60px; }
+  .masthead { display:block; width:140px; margin:0 auto 32px; }
+  .masthead img { display:block; width:100%; height:auto; }
+  .chip { margin:0 0 10px; font-size:34px; font-weight:bold; letter-spacing:-1px; line-height:1.05; color:#111; }
+  .for { font-size:13px; font-weight:bold; color:#111; margin:0 0 24px; }
   canvas { display:block; width:100%; height:auto; background:#efebe4; }
-  textarea { box-sizing:border-box; width:100%; min-height:190px; margin-top:20px; padding:14px; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:1.5; color:#1a1a1a; border:1px solid #ccc; border-radius:4px; resize:vertical; }
-  textarea:focus { outline:none; border-color:#1a1a1a; }
+  textarea { box-sizing:border-box; width:100%; min-height:190px; margin-top:24px; padding:14px; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:1.5; color:#111; border:1px solid #111; border-radius:0; resize:vertical; }
+  textarea:focus { outline:none; box-shadow:inset 0 0 0 1px #111; }
   .row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; flex-wrap:wrap; }
-  .count { font-size:14px; font-weight:800; letter-spacing:.5px; color:#1a1a1a; }
+  .count { font-size:13px; font-weight:bold; color:#111; }
   .count.over { color:#c8102e; }
-  .count .bar { display:inline-block; vertical-align:middle; width:120px; height:6px; background:#eee; margin-left:8px; position:relative; }
-  .count .bar i { position:absolute; left:0; top:0; bottom:0; background:#1a1a1a; }
+  .count .bar { display:inline-block; vertical-align:middle; width:120px; height:5px; background:#eee; margin-left:8px; position:relative; }
+  .count .bar i { position:absolute; left:0; top:0; bottom:0; background:#111; }
   .count.over .bar i { background:#c8102e; }
-  button { font-family:Helvetica, Arial, sans-serif; font-size:14px; letter-spacing:1px; text-transform:uppercase; font-weight:800; padding:13px 24px; background:#ffe95e; color:#111; border:none; cursor:pointer; }
-  button:hover { background:#ffe139; }
+  button { font-family:Helvetica, Arial, sans-serif; font-size:16px; font-weight:bold; padding:15px 28px; background:#111; color:#fff; border:none; cursor:pointer; }
+  button:hover { background:#333; }
   button:disabled { opacity:.5; cursor:default; }
   .status { font-size:13px; color:#8a8a8a; margin-top:8px; min-height:1em; }
   .dropped { margin-top:16px; font-family:Georgia, 'Times New Roman', serif; font-size:15px; line-height:1.5; color:#8a8a8a; }
-  .dropped b { font-family:Helvetica, Arial, sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#c8102e; display:block; margin-bottom:4px; }
+  .dropped b { font-family:Helvetica, Arial, sans-serif; font-size:13px; font-weight:bold; color:#c8102e; display:block; margin-bottom:4px; }
   .dropped s { text-decoration-color:#c8102e; }
-  .note { font-size:13px; color:#8a8a8a; line-height:1.5; margin-top:26px; }
-  .shut { font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:1.6; }
+  .note { font-size:13px; color:#777; line-height:1.55; margin-top:28px; }
+  .shut { font-size:15px; line-height:1.6; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <p class="masthead"><a href="/">the heist</a></p>
-  <span class="chip">J. Paul Squishy's desk</span>
+  <a class="masthead" href="/"><img src="/assets/header.png" alt="the heist"></a>
+  <h1 class="chip">J. Paul Squishy's desk.</h1>
   <p class="for" id="for"></p>
   <div id="desk" hidden>
     <canvas id="clip" width="1133" height="591" aria-label="How the clipping will print"></canvas>
@@ -65,7 +65,7 @@ if (!d || !k || !/^\d{4}-\d{2}-\d{2}$/.test(d)) {
   $("shut").hidden = false;
   throw new Error("no desk link");
 }
-$("for").textContent = "for " + new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+$("for").textContent = "Your line for " + new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + ".";
 $("desk").hidden = false;
 
 // The printer's rules (heist/squishy.py and heist/hobs.py), ported line for line.
