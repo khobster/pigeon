@@ -62,6 +62,35 @@ def from_desk(day):
         return None
 
 
+# Dressed like the issue: the bag, one black headline, the way in.
+ASK_HTML = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+<body style="margin:0; padding:0; background:#ffffff;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td align="center" style="padding:32px 16px 48px;">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="max-width:560px; width:100%;">
+  <tr><td align="center" style="padding:0 0 10px;">
+    <img src="{logo}" alt="the heist" width="140" style="display:block; width:140px; height:auto;">
+  </td></tr>
+  <tr><td style="padding:32px 0 10px; font-family:Helvetica, Arial, sans-serif; font-size:34px; font-weight:bold; color:#111111; line-height:1.05; letter-spacing:-1px;">
+    The desk is open, Mr. Squishy.
+  </td></tr>
+  <tr><td style="padding:0 0 24px; font-family:Helvetica, Arial, sans-serif; font-size:13px; font-weight:bold; color:#111111;">
+    Your line for {day}.
+  </td></tr>
+  <tr><td style="padding:0 0 28px;">
+    <a href="{link}" style="display:inline-block; background:#111111; color:#ffffff; font-family:Helvetica, Arial, sans-serif; font-size:16px; font-weight:bold; text-decoration:none; padding:15px 28px;">Go to the desk</a>
+  </td></tr>
+  <tr><td style="font-family:Helvetica, Arial, sans-serif; font-size:13px; color:#777777; line-height:1.55;">
+    About 55 to 60 words fills the box. Whole sentences past the 13th line get left on the floor.
+    Save as often as you like until the issue goes out that morning. Save "skip", or nothing, and the column sits out.<br><br>
+    Replying to this email still works too, but a desk save wins.
+  </td></tr>
+</table>
+</td></tr></table>
+</body></html>"""
+
+
 def ask(day):
     """Email Kevin for the line that runs on `day`."""
     import smtplib
@@ -79,6 +108,9 @@ def ask(day):
         "Save \"skip\", or nothing, and the column sits out.\n"
         "(Replying to this email still works too, but a desk save wins.)\n"
     )
+    msg.add_alternative(ASK_HTML.format(
+        logo=DESK.replace("desk/", "assets/header.png"), link=desk_link(day),
+        day=f"{day:%A, %B} {day.day}"), subtype="html")
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
         smtp.login(GMAIL_USER, GMAIL_APP_PASSWORD)
         smtp.send_message(msg)

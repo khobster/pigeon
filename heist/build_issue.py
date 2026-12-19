@@ -10,7 +10,6 @@ import json
 import os
 import random
 import re
-import shutil
 import subprocess
 import sys
 import time
@@ -21,7 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import requests
-from PIL import Image
+from PIL import Image, ImageOps
 
 from engine.render import render
 from engine.send import UNSUB_SLOT
@@ -29,12 +28,11 @@ from heist.sources import (met, cleveland, smk, si, commons, nga, rijks, yale,
                            wellcome, europeana, nypl, lacma, barnes, parismusees,
                            chunklet, loc, lam, gotaway, getty, fng, nasjonalmuseet,
                            nationalmuseum, mia, brooklyn, mkg, birmingham, walters,
-                           artic, bhl)
+                           artic, bhl, standin)
 from heist import curator, hobs, squishy
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-PLATES = ROOT / "heist" / "gotaway_plates"
 ARCHIVE_URL = "https://heist.arugulamotors.com/"
 HEADER_WEB = "assets/header.png"
 
@@ -796,60 +794,71 @@ def build_haul(rng, today, extras_wanted=8, recent=frozenset()):
 
 
 EXTRA_ROW = """
-  <tr><td align="center" style="padding:8px 0 10px;">
-    <a href="{url}" style="text-decoration:none;"><img src="{image}" alt="{title}" width="440" style="display:block; width:80%; max-width:440px; height:auto; border:0;"></a>
-  </td></tr>{take_row}
-  <tr><td align="center" style="padding:0 0 18px; font-family:Helvetica, Arial, sans-serif; font-size:12px; color:#999999; line-height:1.5;">
-    <strong style="color:#555555;">{title}</strong><br>{artist}{year_part} · <a href="{url}" style="color:#999999; white-space:nowrap;">{museum}</a>
-  </td></tr>"""
+  <tr><td align="center">
+    <a href="{url}" style="text-decoration:none;"><img src="{image}" alt="{title}" width="560" style="display:block; width:100%; height:auto; border:0;"></a>
+  </td></tr>
+  <tr><td style="padding:10px 0 {gap}px; font-family:Helvetica, Arial, sans-serif; font-size:13px; color:#777777; line-height:1.45;">
+    <strong style="color:#111111;">{title}</strong><br>{byline}. <a href="{url}" style="color:#777777;">{museum}</a>
+  </td></tr>{take_row}"""
 
 EXTRA_TAKE = """
-  <tr><td align="center" style="padding:2px 0 8px; font-family:Georgia, 'Times New Roman', serif; font-size:14px; font-style:italic; color:#444444; line-height:1.45;">
+  <tr><td style="padding:0 0 30px; font-family:Georgia, 'Times New Roman', serif; font-size:15px; font-style:italic; color:#333333; line-height:1.5;">
     {take}
   </td></tr>"""
+
+
+def byline(artist, year=""):
+    """'Henri Matisse, 1919', with no trailing period: captions add their own."""
+    return f"{artist}, {year}".rstrip(". ") if year else artist.rstrip(". ")
 
 
 def extras_html(extras, takes=()):
     if not extras:
         return ""
     rows = ['''
-  <tr><td style="padding:0 0 8px; font-family:Helvetica, Arial, sans-serif; font-size:13px; font-weight:bold; color:#555555;">
-    also in the bag:
+  <tr><td style="padding:56px 0 16px; font-family:Helvetica, Arial, sans-serif; font-size:34px; font-weight:bold; color:#111111; line-height:1; letter-spacing:-1px;">
+    Also in the bag.
   </td></tr>''']
     for i, e in enumerate(extras):
         title = e["title"] if len(e["title"]) <= 80 else e["title"][:80].rsplit(" ", 1)[0] + "..."
         take = takes[i] if i < len(takes) else ""
         rows.append(EXTRA_ROW.format(
-            url=e["url"], image=e["image"], title=title, artist=e["artist"],
-            year_part=f", {e['year']}" if e["year"] else "", museum=e["museum"],
+            url=e["url"], image=e["image"], title=title, museum=e["museum"],
+            byline=byline(e["artist"], e["year"]),
+            gap=14 if take else (0 if i == len(extras) - 1 else 30),
             take_row=EXTRA_TAKE.format(take=take) if take else "",
         ))
-    rows.append('  <tr><td style="padding:0 0 22px;"></td></tr>')
     return "".join(rows)
 
 
 VAULT_ROW = """
-  <tr><td align="center" style="padding:0 0 8px;">
+  <tr><td align="center">
     <a href="{url}" style="text-decoration:none;"><img src="{image}" alt="{title}" width="560" style="display:block; width:100%; height:auto; border:0;"></a>
   </td></tr>
-  <tr><td style="padding:0 0 18px; font-family:Helvetica, Arial, sans-serif; font-size:13px; color:#555555; line-height:1.4;">
-    {title}{date_part}<br>
-    <span style="font-size:12px; color:#999999;">found in <a href="{url}" style="color:#999999; white-space:nowrap;">the Library of Congress</a></span>
+  <tr><td style="padding:10px 0 {gap}px; font-family:Helvetica, Arial, sans-serif; font-size:13px; color:#777777; line-height:1.45;">
+    <strong style="color:#111111;">{title}</strong>{date_part}<br>Found in <a href="{url}" style="color:#777777;">the Library of Congress</a>
   </td></tr>"""
 
 
-GONE_ROW = """
-  <tr><td style="padding:0 0 {gap}px;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-    <tr><td style="border:2px dashed #d0d0d0; padding:14px;">
-      <a href="{url}" style="text-decoration:none;"><img src="{plate}" alt="Not pictured" width="528" style="display:block; width:100%; height:auto; border:0;"></a>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-      <tr><td align="center" style="padding:18px 8px 6px; font-family:Helvetica, Arial, sans-serif; font-size:20px; font-weight:bold; color:#111111; line-height:1.3;">{title}</td></tr>
-      <tr><td align="center" style="padding:0 8px 18px; font-family:Helvetica, Arial, sans-serif; font-size:14px; color:#555555;">{artist}{year_part}</td></tr>
-      <tr><td align="center" style="padding:0 0 8px;"><a href="{url}" style="display:inline-block; background:#111111; color:#ffffff; font-family:Helvetica, Arial, sans-serif; font-size:14px; font-weight:800; letter-spacing:1px; text-transform:uppercase; text-decoration:none; padding:14px 26px;">See it at {museum}</a></td></tr>
-      </table>
-    </td></tr>
+# Each got-away piece hangs as an empty frame at its real size (all on one
+# scale), with a stand-in in it: a roadside giant or a tall-tale postcard.
+FRAME, MAT = 7, 13          # the frame's black edge and white mat, in px
+FRAME_MAX_H = 460           # tallest frame, so a giant canvas doesn't run off the screen
+FRAME_MIN_W = 160           # smallest frame: a drawing next to a mural stays visible
+
+GONE_FRAME = """
+  <tr><td style="padding:0 0 12px;">
+    <table role="presentation" width="{fw}" cellpadding="0" cellspacing="0" border="0" style="width:{fw}px; max-width:100%; border:{frame}px solid #111111;">
+    <tr><td style="padding:{mat}px; background:#ffffff;">{inside}</td></tr>
     </table>
+  </td></tr>"""
+
+GONE_ROW = """{frame_row}
+  <tr><td style="padding:0 0 4px; font-family:Helvetica, Arial, sans-serif; font-size:20px; font-weight:bold; color:#111111; line-height:1.2;">
+    {title}
+  </td></tr>
+  <tr><td style="padding:0 0 {gap}px; font-family:Helvetica, Arial, sans-serif; font-size:13px; color:#777777; line-height:1.45;">
+    {byline}.{size} <a href="{url}" style="color:#111111; font-weight:bold;">See it at {museum}.</a>
   </td></tr>"""
 
 
@@ -888,11 +897,98 @@ def check_gone(pieces, rng, avoid, tries=2):
         return list(ex.map(fix, pieces))
 
 
+def frame_sizes(pieces):
+    """Each piece's frame (fw, fh) and the picture inside it (iw, ih), in
+    layout px, all on one scale: the widest piece runs the 560px column."""
+    sized = [p for p in pieces if p.get("size")]
+    if not sized:
+        return
+    s = min(560 / max(p["size"][1] for p in sized), FRAME_MAX_H / max(p["size"][0] for p in sized))
+    for p in sized:
+        h, w = p["size"]
+        fw = max(FRAME_MIN_W, round(w * s))
+        fh = round(fw * h / w)
+        p["frame"] = (fw, fh, fw - 2 * (FRAME + MAT), fh - 2 * (FRAME + MAT))
+
+
+def trim_slide(im):
+    """Cut the black film edge off a scanned slide. The edge is thicker on
+    some sides than others, so walk in from each side while the line of
+    pixels is still near-black, then take a hair more for the soft rim."""
+    g = im.convert("L")
+    w, h = g.size
+    dark = lambda box: g.crop(box).resize((1, 1)).getpixel((0, 0)) < 45
+    lim_x, lim_y = w // 6, h // 6
+    left = next((x for x in range(lim_x) if not dark((x, 0, x + 1, h))), lim_x)
+    right = next((x for x in range(lim_x) if not dark((w - x - 1, 0, w - x, h))), lim_x)
+    top = next((y for y in range(lim_y) if not dark((0, y, w, y + 1))), lim_y)
+    bottom = next((y for y in range(lim_y) if not dark((0, h - y - 1, w, h - y))), lim_y)
+    pad = round(min(w, h) * 0.015)
+    return im.crop((left + pad, top + pad, w - right - pad, h - bottom - pad))
+
+
+def framed(url, inner, today, tag, trim=False):
+    """Fetch a stand-in, crop it to fill the frame's opening, and self-host it.
+    Margolies scans are whole slides, so their black film edge is trimmed."""
+    own = verified(url, today, tag, width=1400, want_color=False)
+    path = DOCS / "assets" / "art" / own.rsplit("/", 1)[1]
+    im = Image.open(path).convert("RGB")
+    if trim:
+        im = trim_slide(im)
+    iw, ih = inner
+    im = ImageOps.fit(im, (iw * 2, ih * 2), Image.LANCZOS)  # 2x for retina
+    name = f"{today.isoformat()}-{tag}.jpg"
+    if path.name != name:
+        path.unlink()
+    im.save(DOCS / "assets" / "art" / name, "JPEG", quality=82, optimize=True)
+    return f"{ARCHIVE_URL}assets/art/{name}"
+
+
+def hang(pieces, today, rng, recent):
+    """Size each piece's empty frame and hang a stand-in in it. A stand-in
+    that won't download is passed over for a spare; if none will, the frame
+    hangs empty, which still makes the point."""
+    frame_sizes(pieces)
+    try:
+        spares = standin.steal(rng, len(pieces), avoid=recent)
+    except Exception as e:  # noqa: BLE001
+        print(f"  [stand-ins dropped] {e}")
+        return
+    for i, p in enumerate(pieces):
+        while p.get("frame") and spares:
+            s = spares.pop(0)
+            try:
+                p["plate"] = framed(s["image"], p["frame"][2:], today, f"gone{i}", trim=s["kind"] == "roadside")
+                p["standin"] = s["image"]
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  [stand-in skipped] {s['title']}: {e}")
+
+
+def cm(v):
+    return f"{v:g}"
+
+
+def gone_frame(p):
+    if not p.get("frame"):
+        return ""
+    fw, fh, iw, ih = p["frame"]
+    if p.get("plate"):
+        inside = (f'<a href="{esc(p["url"])}" style="text-decoration:none;"><img src="{p["plate"]}" '
+                  f'alt="Not pictured: {esc(p["title"], quote=True)}" width="{iw}" '
+                  f'style="display:block; width:100%; height:auto; border:0;"></a>')
+    else:
+        inside = f'<div style="height:{ih}px; line-height:{ih}px; font-size:0;">&nbsp;</div>'
+    return GONE_FRAME.format(fw=fw, frame=FRAME, mat=MAT, inside=inside)
+
+
 def gotaway_html(pieces):
     return "".join(GONE_ROW.format(
-        gap=0 if i == len(pieces) - 1 else 22, plate=p["plate"],
-        url=esc(p["url"]), title=esc(p["title"]), artist=esc(p["artist"]),
-        year_part=f", {esc(p['year'])}" if p.get("year") else "", museum=esc(p["museum"]))
+        frame_row=gone_frame(p),
+        size=f" {cm(p['size'][0])} × {cm(p['size'][1])} cm." if p.get("size") else "",
+        gap=0 if i == len(pieces) - 1 else 36,
+        url=esc(p["url"]), title=esc(p["title"]),
+        byline=byline(esc(p["artist"]), esc(p["year"]) if p.get("year") else ""), museum=esc(p["museum"]))
         for i, p in enumerate(pieces))
 
 
@@ -900,8 +996,8 @@ def vault_html(vaults):
     if not vaults:
         return ""
     rows = []
-    for v in vaults:
-        rows.append(VAULT_ROW.format(
+    for i, v in enumerate(vaults):
+        rows.append(VAULT_ROW.format(gap=0 if i == len(vaults) - 1 else 30,
             url=v.get("url", ""), image=v["image"], title=v.get("title", ""),
             date_part=f', {v["date"]}' if v.get("date") else "",
         ))
@@ -1034,14 +1130,9 @@ def build(today=None):
         print(f"  [got-away dropped] {e}")
         gone = {"pieces": [], "line": ""}
     gone["pieces"] = check_gone(gone["pieces"], rng, recent)
-    gone_keys = [p["url"] for p in gone["pieces"]]
-    plates = json.loads((PLATES / "plates.json").read_text())
+    hang(gone["pieces"], today, rng, recent)
+    gone_keys = [p["url"] for p in gone["pieces"]] + [p["standin"] for p in gone["pieces"] if p.get("standin")]
     art_dir = DOCS / "assets" / "art"
-    art_dir.mkdir(parents=True, exist_ok=True)
-    for i, (piece, plate) in enumerate(zip(gone["pieces"], rng.sample(plates, len(gone["pieces"])))):
-        name = f"{today.isoformat()}-gone{i}.jpg"
-        shutil.copyfile(PLATES / f"{plate}.jpg", art_dir / name)
-        piece["plate"] = f"{ARCHIVE_URL}assets/art/{name}"
 
     hideout = try_steal(lam, rng, today=today)
     if hideout.get("image"):
@@ -1074,8 +1165,8 @@ def build(today=None):
         "haul_image": haul["image"],
         "haul_title": haul["title"],
         "haul_artist": haul["artist"],
-        "haul_year": haul["year"],
-        "haul_medium": haul["medium"],
+        "haul_year": (haul["year"] or "").rstrip(". "),
+        "haul_medium": (haul["medium"] or "").rstrip(". ")[:1].upper() + (haul["medium"] or "").rstrip(". ")[1:],
         "haul_museum": haul["museum"],
         "haul_url": haul["url"],
         "extras_html": extras_html(extras),

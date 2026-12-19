@@ -26,7 +26,9 @@ def _pool(avoid):
         items = json.loads(POOL.read_text())
     except FileNotFoundError as e:
         raise RuntimeError(f"Got-away pool missing: {e}")
-    return [i for i in items if i["url"] not in avoid]
+    # Each piece hangs as an empty frame at its real size, so a piece the
+    # catalogs give no size for (the Guggenheim's, a few others) sits out.
+    return [i for i in items if i["url"] not in avoid and i.get("size")]
 
 
 def steal(rng, n=3, avoid=frozenset()):
