@@ -263,7 +263,10 @@ addEventListener("beforeunload", (e) => {
 try {
   const r = await fetch(WORKER + "?" + new URLSearchParams({ d, k }));
   const j = await r.json();
-  if (r.status === 403) {
+  if (j.next) {
+    // this day already printed: on to the desk that's open now
+    location.replace("?" + new URLSearchParams({ d: j.next.d, k: j.next.k, from: d }));
+  } else if (r.status === 403) {
     $("desk").hidden = true;
     $("shut").hidden = false;
     $("shut").textContent = "This link doesn't open that day's desk. Use the link from the morning email.";
@@ -276,7 +279,7 @@ try {
   $("status").textContent = "Couldn't reach the desk; typing works, saving may not.";
 }
 update();
-if (!saved) $("status").textContent = "";
+if (!saved) $("status").textContent = q.get("from") ? "That desk already went to print. This is the one that's open." : "";
 </script>
 </body>
 </html>
