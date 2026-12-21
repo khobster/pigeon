@@ -840,25 +840,25 @@ VAULT_ROW = """
   </td></tr>"""
 
 
-# Each got-away piece hangs as an empty frame at its real size (all on one
-# scale), with a stand-in in it: a roadside giant or a tall-tale postcard.
+# The one that got away hangs as a big black frame with a stand-in in it, a
+# roadside giant or a tall-tale postcard shown whole, and the caption says so.
 FRAME, MAT = 7, 13          # the frame's black edge and white mat, in px
-FRAME_MAX_H = 460           # tallest frame, so a giant canvas doesn't run off the screen
-FRAME_MIN_W = 160           # smallest frame: a drawing next to a mural stays visible
+INNER_W = 560 - 2 * (FRAME + MAT)
+INNER_MAX_H = 560           # a tall slide narrows its frame instead of running on
 
 GONE_FRAME = """
-  <tr><td style="padding:0 0 12px;">
+  <tr><td style="padding:0 0 14px;">
     <table role="presentation" width="{fw}" cellpadding="0" cellspacing="0" border="0" style="width:{fw}px; max-width:100%; border:{frame}px solid #111111;">
     <tr><td style="padding:{mat}px; background:#ffffff;">{inside}</td></tr>
     </table>
   </td></tr>"""
 
 GONE_ROW = """{frame_row}
-  <tr><td style="padding:0 0 4px; font-family:Helvetica, Arial, sans-serif; font-size:20px; font-weight:bold; color:#111111; line-height:1.2;">
-    {title}
+  <tr><td style="padding:0 0 6px; font-family:Helvetica, Arial, sans-serif; font-size:20px; font-weight:bold; color:#111111; line-height:1.2;">
+    Not pictured: {title}.
   </td></tr>
-  <tr><td style="padding:0 0 {gap}px; font-family:Helvetica, Arial, sans-serif; font-size:13px; color:#777777; line-height:1.45;">
-    {byline}.{size} <a href="{url}" style="color:#111111; font-weight:bold;">See it at {museum}.</a>
+  <tr><td style="font-family:Helvetica, Arial, sans-serif; font-size:13px; color:#777777; line-height:1.5;">
+    {byline}.{size}{standin}<br><a href="{url}" style="color:#111111; font-weight:bold;">See the real one at {museum}.</a>
   </td></tr>"""
 
 
@@ -897,20 +897,6 @@ def check_gone(pieces, rng, avoid, tries=2):
         return list(ex.map(fix, pieces))
 
 
-def frame_sizes(pieces):
-    """Each piece's frame (fw, fh) and the picture inside it (iw, ih), in
-    layout px, all on one scale: the widest piece runs the 560px column."""
-    sized = [p for p in pieces if p.get("size")]
-    if not sized:
-        return
-    s = min(560 / max(p["size"][1] for p in sized), FRAME_MAX_H / max(p["size"][0] for p in sized))
-    for p in sized:
-        h, w = p["size"]
-        fw = max(FRAME_MIN_W, round(w * s))
-        fh = round(fw * h / w)
-        p["frame"] = (fw, fh, fw - 2 * (FRAME + MAT), fh - 2 * (FRAME + MAT))
-
-
 def trim_slide(im):
     """Cut the black film edge off a scanned slide. The edge is thicker on
     some sides than others, so walk in from each side while the line of
@@ -927,39 +913,52 @@ def trim_slide(im):
     return im.crop((left + pad, top + pad, w - right - pad, h - bottom - pad))
 
 
-def framed(url, inner, today, tag, trim=False):
-    """Fetch a stand-in, crop it to fill the frame's opening, and self-host it.
-    Margolies scans are whole slides, so their black film edge is trimmed."""
+def framed(url, today, tag):
+    """Fetch a stand-in, fit the whole picture (no crop) to the frame's
+    opening, and self-host it. Returns its url and size in layout px.
+    Slides and postcard scans both come with a black edge, which is trimmed."""
     own = verified(url, today, tag, width=1400, want_color=False)
     path = DOCS / "assets" / "art" / own.rsplit("/", 1)[1]
-    im = Image.open(path).convert("RGB")
-    if trim:
-        im = trim_slide(im)
-    iw, ih = inner
-    im = ImageOps.fit(im, (iw * 2, ih * 2), Image.LANCZOS)  # 2x for retina
+    im = trim_slide(Image.open(path).convert("RGB"))
+    s = min(INNER_W / im.width, INNER_MAX_H / im.height)
+    iw, ih = round(im.width * s), round(im.height * s)
+    im = im.resize((iw * 2, ih * 2), Image.LANCZOS)  # 2x for retina
     name = f"{today.isoformat()}-{tag}.jpg"
     if path.name != name:
         path.unlink()
     im.save(DOCS / "assets" / "art" / name, "JPEG", quality=82, optimize=True)
-    return f"{ARCHIVE_URL}assets/art/{name}"
+    return f"{ARCHIVE_URL}assets/art/{name}", iw, ih
+
+
+# Margolies titles are shot notes ("Green Giant statue (1979), early morning
+# angle view, Route 169, Blue Earth"); the caption wants the thing and the town.
+SHOT_NOTE = re.compile(r"\b(view|angle|detail|vertical|horizontal|closer|close-up|closeup|frontal|"
+                       r"overall|profile|side|rear|back|front|early|late|morning|evening|night)\b", re.I)
+
+
+def standin_name(title):
+    title = re.sub(r"\s*\([^)]*\)|\s*\[[^\]]*\]", "", title)
+    parts = [x.strip() for x in title.split(",")]
+    first = re.sub(r"\s+(overall|angle|closer|frontal)?\s*(view|detail)\s*\d*$", "", parts[0], flags=re.I)
+    keep = [first] + [x for x in parts[1:] if x and not SHOT_NOTE.search(x) and not re.match(r"(Route|Routes|Highway|Hwy|US|I-?)\b", x)]
+    return ", ".join(keep).strip(" .")
 
 
 def hang(pieces, today, rng, recent):
-    """Size each piece's empty frame and hang a stand-in in it. A stand-in
-    that won't download is passed over for a spare; if none will, the frame
-    hangs empty, which still makes the point."""
-    frame_sizes(pieces)
+    """Hang a stand-in in each piece's frame. A stand-in that won't download
+    is passed over for a spare; if none will, the piece goes without a frame."""
     try:
         spares = standin.steal(rng, len(pieces), avoid=recent)
     except Exception as e:  # noqa: BLE001
         print(f"  [stand-ins dropped] {e}")
         return
     for i, p in enumerate(pieces):
-        while p.get("frame") and spares:
+        while spares:
             s = spares.pop(0)
             try:
-                p["plate"] = framed(s["image"], p["frame"][2:], today, f"gone{i}", trim=s["kind"] == "roadside")
+                p["plate"], p["iw"], p["ih"] = framed(s["image"], today, f"gone{i}")
                 p["standin"] = s["image"]
+                p["standin_name"] = standin_name(s["title"])
                 break
             except Exception as e:  # noqa: BLE001
                 print(f"  [stand-in skipped] {s['title']}: {e}")
@@ -970,26 +969,22 @@ def cm(v):
 
 
 def gone_frame(p):
-    if not p.get("frame"):
+    if not p.get("plate"):
         return ""
-    fw, fh, iw, ih = p["frame"]
-    if p.get("plate"):
-        inside = (f'<a href="{esc(p["url"])}" style="text-decoration:none;"><img src="{p["plate"]}" '
-                  f'alt="Not pictured: {esc(p["title"], quote=True)}" width="{iw}" '
-                  f'style="display:block; width:100%; height:auto; border:0;"></a>')
-    else:
-        inside = f'<div style="height:{ih}px; line-height:{ih}px; font-size:0;">&nbsp;</div>'
-    return GONE_FRAME.format(fw=fw, frame=FRAME, mat=MAT, inside=inside)
+    inside = (f'<a href="{esc(p["url"])}" style="text-decoration:none;"><img src="{p["plate"]}" '
+              f'alt="Not pictured: {esc(p["title"], quote=True)}" width="{p["iw"]}" '
+              f'style="display:block; width:100%; height:auto; border:0;"></a>')
+    return GONE_FRAME.format(fw=p["iw"] + 2 * (FRAME + MAT), frame=FRAME, mat=MAT, inside=inside)
 
 
 def gotaway_html(pieces):
     return "".join(GONE_ROW.format(
         frame_row=gone_frame(p),
         size=f" {cm(p['size'][0])} × {cm(p['size'][1])} cm." if p.get("size") else "",
-        gap=0 if i == len(pieces) - 1 else 36,
-        url=esc(p["url"]), title=esc(p["title"]),
+        standin=f"<br>Hanging in its place: {esc(p['standin_name'])}." if p.get("standin_name") else "",
+        url=esc(p["url"]), title=esc(p["title"]).rstrip("."),
         byline=byline(esc(p["artist"]), esc(p["year"]) if p.get("year") else ""), museum=esc(p["museum"]))
-        for i, p in enumerate(pieces))
+        for p in pieces)
 
 
 def vault_html(vaults):
@@ -1122,10 +1117,10 @@ def build(today=None):
     if not vaults:
         print("  [vault dropped: no provable LoC images after resampling]")
 
-    # The Ones That Got Away: modern pieces we can't show (still in copyright),
-    # named and linked to each museum's own page. Text only.
+    # The One That Got Away: a modern piece we can't show (still in copyright),
+    # framed with a stand-in and linked to the museum's own page.
     try:
-        gone = gotaway.steal(rng, avoid=recent)
+        gone = gotaway.steal(rng, n=1, avoid=recent)
     except Exception as e:  # noqa: BLE001
         print(f"  [got-away dropped] {e}")
         gone = {"pieces": [], "line": ""}
