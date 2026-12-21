@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import requests
 
@@ -18,14 +18,15 @@ ORDER = sorted(PLACES, key=lambda p: hashlib.sha256(p["wiki"].encode()).hexdiges
 def steal(rng, today=None):
     place = ORDER[today.toordinal() % len(ORDER)] if today else rng.choice(PLACES)
     data = requests.get(
-        SUMMARY.format(place["wiki"]),
+        # A title like "Sils im Engadin/Segl" has a slash that must not read as a path.
+        SUMMARY.format(quote(place["wiki"].replace(" ", "_"), safe="")),
         timeout=30,
         headers={"User-Agent": "pigeon-heist/1.0"},
     ).json()
     blurb = (data.get("extract") or "").strip()
     # Keep it a bite, not a meal: first two sentences.
     parts = blurb.split(". ")
-    blurb = ". ".join(parts[:2]).rstrip(".") + "." if parts else ""
+    blurb = ". ".join(parts[:2]).rstrip(".") + "." if blurb else ""
     # The full-size original, not the 320px thumbnail; the build scales it to
     # a crisp email size. Only a real photo (JPEG, 800px+); lead images that
     # are PNG/SVG are maps, flags and seals.
