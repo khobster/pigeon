@@ -1,33 +1,33 @@
 {
- "date": "2026-12-22",
- "issue": "https://heist.arugulamotors.com/issues/2026-12-22.html",
+ "date": "2026-12-23",
+ "issue": "https://heist.arugulamotors.com/issues/2026-12-23.html",
  "pieces": [
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-22-haul.jpg",
-   "title": "Swimming Hole",
-   "artist": "Ernest Lawson",
-   "year": "c. 1910",
-   "museum": "the Barnes Foundation"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-22-extra0.jpg",
-   "title": "Woman with Basket of Eggs (La femme au panier d'œufs)",
-   "artist": "Henri Rousseau",
-   "year": "c. 1889–95",
-   "museum": "the Barnes Foundation"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-22-extra1.jpg",
-   "title": "River Bend (Coin de rivière)",
-   "artist": "Paul Cézanne",
-   "year": "c. 1865",
-   "museum": "the Barnes Foundation"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-22-extra2.jpg",
-   "title": "Horse Armor",
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-23-haul.jpg",
+   "title": "Parakeet",
    "artist": "Unknown",
-   "year": "about 1560–1570",
+   "year": "19th century",
+   "museum": "the Barnes Foundation"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-23-extra0.jpg",
+   "title": "Gridlock",
+   "artist": "http://semantics.gr/authorities/searchculture-persons/616959821",
+   "year": "1997",
+   "museum": "Metropolitan Organisation of Museums of Visual Arts of Thessaloniki – MOMus, Greece, via Europeana"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-23-extra1.jpg",
+   "title": "Inv. Fritz Kleinhempel, Dresden",
+   "artist": "Unknown",
+   "year": "1903",
+   "museum": "Schola Graphidis Art Collection, Budapest, via Europeana"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-23-extra2.jpg",
+   "title": "Jinrikisha Driver",
+   "artist": "Unknown",
+   "year": "1870s–1890s",
    "museum": "the Getty"
   }
  ]
