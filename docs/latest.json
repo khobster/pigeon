@@ -1,34 +1,34 @@
 {
- "date": "2026-12-25",
- "issue": "https://heist.arugulamotors.com/issues/2026-12-25.html",
+ "date": "2026-12-26",
+ "issue": "https://heist.arugulamotors.com/issues/2026-12-26.html",
  "pieces": [
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-25-haul.jpg",
-   "title": "Bather at the Seashore (Baigneuse au bord de la mer)",
-   "artist": "Paul Cézanne",
-   "year": "c. 1875",
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-26-haul.jpg",
+   "title": "Beach",
+   "artist": "Sulho Sipilä",
+   "year": "1917",
+   "museum": "the Finnish National Gallery"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-26-extra0.jpg",
+   "title": "View of Bordeaux",
+   "artist": "Jean Guiraud",
+   "year": "1884",
    "museum": "the Barnes Foundation"
   },
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-25-extra0.jpg",
-   "title": "Die Provinz Mino: der Yōrō Wasserfall, Blatt 23 aus der Serie: Berühmte Orte der rund 60 Provinzen",
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-26-extra1.jpg",
+   "title": "Untitled (Construction)",
+   "artist": "Rodchenko, Aleksandr (1891-1956)",
+   "year": "",
+   "museum": "Metropolitan Organisation of Museums of Visual Arts of Thessaloniki – MOMus, Greece, via Europeana"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2026-12-26-extra2.jpg",
+   "title": "Abbildung",
    "artist": "Unknown",
    "year": "",
-   "museum": "MKG Hamburg"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-25-extra1.jpg",
-   "title": "Tab 18, from Seba's Thesaurus",
-   "artist": "Albertus Seba",
-   "year": "1735",
-   "museum": "the Biodiversity Heritage Library"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-25-extra2.jpg",
-   "title": "Park View",
-   "artist": "Wilho Sjöström",
-   "year": "1910",
-   "museum": "the Finnish National Gallery"
+   "museum": "Bauhaus University Weimar. University Library, Germany, via Europeana"
   }
  ]
 }
