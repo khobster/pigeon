@@ -1,33 +1,33 @@
 {
- "date": "2026-12-31",
- "issue": "https://heist.arugulamotors.com/issues/2026-12-31.html",
+ "date": "2027-01-01",
+ "issue": "https://heist.arugulamotors.com/issues/2027-01-01.html",
  "pieces": [
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-31-haul.jpg",
-   "title": "Poem by Ono no Komachi",
-   "artist": "Suzuki Harunobu",
-   "year": "c. 1767",
-   "museum": "the Minneapolis Institute of Art"
+   "image": "https://heist.arugulamotors.com/assets/art/2027-01-01-haul.jpg",
+   "title": "Shore Landscape from Åland",
+   "artist": "Elias Muukka",
+   "year": "1888",
+   "museum": "the Finnish National Gallery"
   },
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-31-extra0.jpg",
-   "title": "Group of Dancers (Groupe de danseuses)",
-   "artist": "Edgar Degas",
-   "year": "c. 1900",
-   "museum": "the Barnes Foundation"
-  },
-  {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-31-extra1.jpg",
-   "title": "Lampadar",
+   "image": "https://heist.arugulamotors.com/assets/art/2027-01-01-extra0.jpg",
+   "title": "Nicolae Lupu la o adunare politică",
    "artist": "Unknown",
    "year": "",
-   "museum": "George Enescu National Museum, Romania, via Europeana"
+   "museum": "National Archives of Romania, Romania, via Europeana"
   },
   {
-   "image": "https://heist.arugulamotors.com/assets/art/2026-12-31-extra2.jpg",
-   "title": "Einer der Hakkenshi des Hauses Satomi: Inukai Genpachi Michinobu",
-   "artist": "Ryūsai Shigeharu",
-   "year": "1834",
+   "image": "https://heist.arugulamotors.com/assets/art/2027-01-01-extra1.jpg",
+   "title": "Affiche du théâtre des Variétés (1897) Amélie Diéterle (B)",
+   "artist": "Léopold-Émile Reutlinger",
+   "year": "1897-12",
+   "museum": "the Musée Carnavalet"
+  },
+  {
+   "image": "https://heist.arugulamotors.com/assets/art/2027-01-01-extra2.jpg",
+   "title": "Tosca. Musica di G. Puccini",
+   "artist": "Leopoldo Metlicovitz",
+   "year": "1900",
    "museum": "MKG Hamburg"
   }
  ]
